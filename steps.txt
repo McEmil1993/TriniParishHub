@@ -1,0 +1,5 @@
+git status
+git add .
+git status
+git commit -m "KUNG UNSA GI UTRO NMU OR DUNGAG"
+git push origin main_cocong

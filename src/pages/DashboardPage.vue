@@ -7,7 +7,7 @@
     </ol>
 
     <!-- Header -->
-    <h1 class="page-header">Dashboard <small>header small text goes here...</small></h1>
+    <h1 class="page-header">Dashboard</h1>
 
     <!-- STATS V1 -->
     <StatRowV1 :stats="stats" />
@@ -30,28 +30,49 @@ import InteractiveChart from 'components/InteractiveChart.vue' // ✅ ADD THIS
 /* Stats Widgets */
 const stats = [
   {
-    title: 'TOTAL VISITORS',
+    title: 'Total Parishioner',
     value: '3,291,922',
     trend: { type: 'up', percent: 20.44 },
     progress: 70,
     desc: 'Better than last week (70%)',
   },
   {
-    title: 'BOUNCE RATE',
-    value: '20.44%',
-    trend: { type: 'down', percent: 3.5 },
+    title: 'Total Chapel',
+    value: '12',
+    trend: { type: 'up', percent: 3.5 },
     progress: 50,
     desc: 'Bounce rate is lower this week',
   },
   {
-    title: 'UNIQUE VISITORS',
-    value: '1,291,922',
+    title: 'Total Priest',
+    value: '3',
     trend: { type: 'up', percent: 12.3 },
     progress: 85,
     desc: '12.3% higher than last week',
   },
   {
-    title: 'AVG TIME ON SITE',
+    title: 'Total Baptism',
+    value: '1,543',
+    trend: { type: 'up', percent: 5.1 },
+    progress: 60,
+    desc: 'Visitors stay longer on the site',
+  },
+  {
+    title: 'Total Confirmation',
+    value: '00:12:23',
+    trend: { type: 'up', percent: 5.1 },
+    progress: 60,
+    desc: 'Visitors stay longer on the site',
+  },
+  {
+    title: 'Total Marriage',
+    value: '00:12:23',
+    trend: { type: 'up', percent: 5.1 },
+    progress: 60,
+    desc: 'Visitors stay longer on the site',
+  },
+  {
+    title: 'Total Death',
     value: '00:12:23',
     trend: { type: 'up', percent: 5.1 },
     progress: 60,

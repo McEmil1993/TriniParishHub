@@ -1,6 +1,5 @@
 <template>
   <q-page class="pace-top q-pa-none">
-
     <!-- Loader -->
     <!-- <div id="loader" class="app-loader">
       <span class="spinner"></span>
@@ -8,35 +7,42 @@
 
     <!-- App Wrapper -->
     <div id="app" class="app">
-
-      <div class="login login-with-news-feed">
-
+      <div class="login login-with-news-feed bg-">
         <!-- LEFT SIDE IMAGE -->
         <div class="news-feed">
           <div
             class="news-image"
-            :style="`background-image: url('/coloradmin/img/login-bg/login-bg-11.jpg')`"
+            :style="`background-image: url('/coloradmin/img/login-bg/st.isidortrinidad.jpg')`"
           ></div>
 
           <div class="news-caption">
-            <h4 class="caption-title"><b>Color</b> Admin App</h4>
+            <h4 class="caption-title"><b>TriniParish</b>Hub</h4>
             <p>
-              Download the Color Admin app for iPhone®, iPad®, and Android™.
+              TriniParish Hub is a digital system created to help manage parish services in an easy
+              and organized way. It allows parishioners to request certificates, view schedules, and
+              access important records without difficulty. The system helps the parish serve the
+              community better by making church services faster, clearer, and more accessible.
             </p>
           </div>
         </div>
 
         <!-- LOGIN PANEL -->
-        <div class="login-container">
-
+        <div
+          class="login-container"
+          :style="{
+            backgroundImage: 'url(/coloradmin/img/login-bg/logBG.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }"
+        >
           <!-- HEADER -->
           <div class="login-header mb-30px">
             <div class="brand">
               <div class="d-flex align-items-center">
-                <i class="fab fa-facebook-square fa-lg me-3"></i>
-                <b>Color</b> Admin
+                <i class="fas fa-place-of-worship"></i>
+                <b>TriniParish</b> Hub
               </div>
-              <small>Bootstrap 5 Responsive Admin Template</small>
+              <small>One Parish. One Platform. One Faith.</small>
             </div>
 
             <div class="icon">
@@ -46,9 +52,7 @@
 
           <!-- FORM -->
           <div class="login-content">
-
             <form @submit.prevent="login" class="fs-13px">
-
               <!-- Email -->
               <div class="form-floating mb-15px">
                 <input
@@ -71,14 +75,12 @@
                   placeholder="Password"
                 />
 
-                <label class="d-flex align-items-center fs-13px text-gray-600">
-                  Password
-                </label>
+                <label class="d-flex align-items-center fs-13px text-gray-600"> Password </label>
 
                 <i
                   :class="showPassword ? 'fa fa-eye-slash' : 'fa fa-eye'"
                   class="position-absolute"
-                  style="right: 15px; top: 15px; cursor: pointer;"
+                  style="right: 15px; top: 15px; cursor: pointer"
                   @click="showPassword = !showPassword"
                 ></i>
               </div>
@@ -86,9 +88,7 @@
               <!-- Remember Me -->
               <div class="form-check mb-30px">
                 <input class="form-check-input" type="checkbox" v-model="rememberMe" />
-                <label class="form-check-label">
-                  Remember Me
-                </label>
+                <label class="form-check-label"> Remember Me </label>
               </div>
 
               <!-- Button -->
@@ -98,12 +98,8 @@
                   class="btn btn-theme d-block h-45px w-100 btn-lg fs-14px"
                   :disabled="loading"
                 >
-                  <span v-if="loading">
-                    <i class="fa fa-spinner fa-spin"></i> Signing in...
-                  </span>
-                  <span v-else>
-                    Sign me in
-                  </span>
+                  <span v-if="loading"> <i class="fa fa-spinner fa-spin"></i> Signing in... </span>
+                  <span v-else> Sign me in </span>
                 </button>
               </div>
 
@@ -114,18 +110,14 @@
 
               <hr class="bg-gray-600 opacity-2" />
 
-              <div class="text-gray-600 text-center mb-0">
+              <!-- <div class="text-gray-600 text-center mb-0">
                 © Color Admin All Right Reserved 2024
-              </div>
-
+              </div> -->
             </form>
-
           </div>
         </div>
-
       </div>
     </div>
-
   </q-page>
 </template>
 
@@ -143,9 +135,9 @@ const router = useRouter()
 
 // LOAD SAVED CREDENTIALS
 onMounted(() => {
-  const savedEmail = localStorage.getItem("saved_email")
-  const savedPassword = localStorage.getItem("saved_password")
-  
+  const savedEmail = localStorage.getItem('saved_email')
+  const savedPassword = localStorage.getItem('saved_password')
+
   if (savedEmail && savedPassword) {
     email.value = savedEmail
     password.value = savedPassword
@@ -158,7 +150,7 @@ function login() {
     Swal.fire({
       icon: 'error',
       title: 'Missing Fields',
-      text: 'Please enter your email and password.'
+      text: 'Please enter your email and password.',
     })
     return
   }
@@ -170,11 +162,11 @@ function login() {
 
     // Remember Me Logic
     if (rememberMe.value) {
-      localStorage.setItem("saved_email", email.value)
-      localStorage.setItem("saved_password", password.value)
+      localStorage.setItem('saved_email', email.value)
+      localStorage.setItem('saved_password', password.value)
     } else {
-      localStorage.removeItem("saved_email")
-      localStorage.removeItem("saved_password")
+      localStorage.removeItem('saved_email')
+      localStorage.removeItem('saved_password')
     }
 
     // Login token
@@ -184,7 +176,7 @@ function login() {
       icon: 'success',
       title: 'Login Successful!',
       timer: 1200,
-      showConfirmButton: false
+      showConfirmButton: false,
     })
 
     router.push('/dashboard')

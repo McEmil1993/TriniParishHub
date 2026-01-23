@@ -1,10 +1,9 @@
 <template>
   <div id="header" class="app-header" data-bs-theme="dark">
-    
     <div class="navbar-header">
       <a class="navbar-brand">
-        <i class="fab fa-facebook-square fa-lg"></i>
-        <b>Color</b> Admin <small>social</small>
+        <i class="fas fa-place-of-worship"></i>
+        <b>TriniParish</b> Hub <small>St.Isidore Labrador Parish</small>
       </a>
 
       <button class="navbar-mobile-toggler">
@@ -16,11 +15,10 @@
 
     <!-- RIGHT NAV -->
     <div class="navbar-nav">
-
       <!-- Search -->
       <div class="navbar-item navbar-form">
         <div class="form-group">
-          <input type="text" class="form-control" placeholder="Enter keyword">
+          <input type="text" class="form-control" placeholder="Search" />
           <button class="btn btn-search"><i class="fa fa-search"></i></button>
         </div>
       </div>
@@ -37,7 +35,7 @@
       <div class="navbar-item navbar-user dropdown">
         <a class="navbar-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
           <img src="/coloradmin/img/user/user-13.jpg" />
-          <span class="d-none d-md-inline">Adam Schwartz</span>
+          <span class="d-none d-md-inline">John</span>
         </a>
 
         <div class="dropdown-menu dropdown-menu-end me-1">
@@ -48,7 +46,6 @@
           <a class="dropdown-item" @click="logout">Logout</a>
         </div>
       </div>
-
     </div>
   </div>
 </template>
